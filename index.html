@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incoterms 2020 | Logistics Challenge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #092746;
+    --blue: #123f70;
+    --orange: #ff792c;
+    --white: #ffffff;
+    --text: #172d49;
+    --muted: #71839a;
+    --line: #dce5ef;
+    --green: #16a36a;
+    --red: #dc4141;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--text);
+    background: #071c35;
+    overflow-x: hidden;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button { cursor: pointer; }
+
+/* BACKGROUND */
+
+#bg {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        linear-gradient(120deg,rgba(4,20,42,.72),rgba(5,37,65,.38)),
+        url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=2000")
+        center/cover no-repeat;
+    transition: background-image .5s;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(90deg,rgba(4,20,42,.3),transparent 50%,rgba(4,20,42,.3)),
+        linear-gradient(0deg,rgba(4,20,42,.55),transparent 60%);
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+.brand {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand span { color: var(--orange); }
+
+.header-tag {
+    border: 1px solid #ffffff55;
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 12px;
+}
+
+/* MAIN */
+
+main {
+    width: min(650px, 92%);
+    margin: 55px auto 100px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    position: relative;
+    padding: clamp(22px,5vw,38px);
+    border-radius: 22px;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #ffffff;
+    border-top: 6px solid var(--orange);
+    box-shadow: 0 25px 80px #0006;
+    backdrop-filter: blur(15px);
+    top: 90px;
+}
+
+.hero {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.hero .eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+h1 {
+    color: var(--navy);
+    font-size: clamp(35px,8vw,55px);
+    margin: 10px 0;
+    font-weight: 800;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero-line {
+    width: 65px;
+    height: 4px;
+    border-radius: 10px;
+    background: var(--orange);
+    margin: 20px auto;
+}
+
+/* TRUCK */
+
+.truck {
+    position: absolute;
+    width: 125px;
+    height: 65px;
+    bottom: calc(100% + 8px);
+    left: 0;
+    animation: drive 15s linear infinite alternate;
+}
+
+.truck svg {
+    width: 100%;
+    filter: drop-shadow(0 5px 5px #0005);
+    animation: turnTruck 30s steps(1, end) infinite;
+}
+
+@keyframes drive {
+    from {
+        left: 0;
+    }
+    to {
+        left: calc(100% - 125px);
+    }
+}
+
+/* QUAY ĐẦU XE */
+
+@keyframes turnTruck {
+    0%, 49.99% {
+        transform: scaleX(1);
+    }
+
+    50%, 100% {
+        transform: scaleX(-1);
+    }
+}
+
+/* BUTTONS */
+
+.btn {
+    border: 0;
+    border-radius: 11px;
+    padding: 12px 20px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.primary {
+    background: linear-gradient(135deg,#ff994d,#f36a20);
+    color: #fff;
+    box-shadow: 0 8px 20px #f36a2040;
+}
+
+.secondary {
+    background: #edf2f8;
+    color: var(--navy);
+}
+
+.full {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.edit-btn {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+/* QUIZ */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+progress {
+    width: 100%;
+    height: 9px;
+    margin: 13px 0 25px;
+    accent-color: var(--orange);
+}
+
+.question {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--navy);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.opt {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    text-align: left;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    transition: .2s;
+}
+
+.opt:hover:not(:disabled) {
+    border-color: var(--orange);
+    background: #fff7f1;
+    transform: translateX(4px);
+}
+
+.opt b {
+    min-width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #edf2f8;
+    color: var(--navy);
+}
+
+.opt.correct {
+    border-color: var(--green);
+    background: #e6f8ef;
+}
+
+.opt.correct b {
+    background: var(--green);
+    color: white;
+}
+
+.opt.wrong {
+    border-color: var(--red);
+    background: #fff0f0;
+}
+
+.opt.wrong b {
+    background: var(--red);
+    color: white;
+}
+
+.message {
+    min-height: 26px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 14px 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* EDITOR */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 13px 0 6px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+}
+
+textarea {
+    resize: vertical;
+}
+
+details {
+    border: 1px solid var(--line);
+    padding: 13px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--navy);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.row button {
+    flex: 1;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.result {
+    text-align: center;
+}
+
+.score {
+    font-size: 65px;
+    color: var(--orange);
+    font-weight: 800;
+}
+
+footer {
+    text-align: center;
+    color: #ffffffa8;
+    font-size: 11px;
+    padding: 20px;
+}
+
+/* MUSIC */
+
+#music {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    background: var(--orange);
+    color: white;
+    border: 0;
+    border-radius: 50px;
+    padding: 12px 18px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px #0005;
+}
+
+@media(max-width:600px) {
+    main { margin: 65px auto 90px; }
+    .card { padding: 22px 16px; }
+    .question { font-size: 17px; }
+    header { padding: 15px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+<div class="overlay"></div>
+
+<header>
+</header>
+
+<main id="app"></main>
+
+
+
+<button id="music">🔊 Bật nhạc</button>
+
+<script>
+
+/* =========================
+   BỘ CÂU HỎI
+========================= */
+
+const DEF = [
+["Vì sao trong CFR người bán trả cước đến cảng đích nhưng rủi ro lại chuyển sang người mua ngay tại cảng đi?",
+["Do hãng tàu quy định","Vì CFR thuộc nhóm C, tách biệt điểm chuyển rủi ro tại cảng đi và điểm kết thúc chi phí tại cảng đích","Do người mua yêu cầu","Do tập quán bảo hiểm"],1],
+
+["Nếu hàng hư hỏng trên biển theo CFR, bên nào chịu rủi ro?",
+["Người bán","Hãng tàu","Người mua","Cả người bán và người mua"],2],
+
+["Mức bảo hiểm tối thiểu bắt buộc của CIF Incoterms® 2020 là gì?",
+["A","B","C","Không cần bảo hiểm"],2],
+
+["Rủi ro trong CIF chuyển sang người mua khi nào?",
+["Hàng đến cảng nhập khẩu","Hàng được xếp lên tàu tại cảng xuất khẩu","Hoàn tất thông quan nhập khẩu","Hàng về kho người mua"],1],
+
+["Trong vận tải nhiều chặng theo CPT không thỏa thuận khác, rủi ro chuyển sang người mua khi nào?",
+["Khi hàng lên tàu","Khi giao hàng cho người chuyên chở đầu tiên tại nước xuất khẩu","Khi hàng tới cảng chuyển tải","Khi hàng tới nơi đến"],1],
+
+["Theo CPT, nghĩa vụ mua bảo hiểm thuộc về ai?",
+["Người bán bắt buộc mua ICC (A)","Người bán bắt buộc mua ICC (C)","Không bên nào bắt buộc, nhưng người mua nên tự mua","Hãng tàu bắt buộc mua"],2],
+
+["Điều kiện CIP Incoterms® 2020 áp dụng cho phương thức nào?",
+["Chỉ đường biển","Chỉ hàng không","Mọi phương thức vận tải","Chỉ đường bộ"],2],
+
+["Mức bảo hiểm tối thiểu bắt buộc người bán phải mua theo CIP Incoterms® 2020 là gì?",
+["Loại C","Loại B","Loại A","Không bắt buộc"],2],
+
+["Trong điều kiện DAP, bên nào chịu trách nhiệm thông quan nhập khẩu và dỡ hàng tại điểm đích?",
+["Người bán làm cả hai","Người mua làm cả hai","Người bán thông quan nhập khẩu, người mua dỡ hàng","Người mua thông quan nhập khẩu, người bán dỡ hàng"],1],
+
+["Theo DPU Incoterms® 2020, rủi ro chuyển sang người mua khi nào?",
+["Giao người chuyên chở đầu tiên","Xếp lên tàu","Khi hàng đã dỡ xuống khỏi phương tiện tại nơi đến","Khi hàng còn trên xe sẵn sàng dỡ"],2],
+
+["Phát biểu nào đúng về DPU?",
+["Người bán làm nhập khẩu và dỡ hàng","Người bán làm xuất khẩu, người mua làm nhập khẩu và dỡ hàng","Người bán làm xuất khẩu và dỡ hàng, người mua làm nhập khẩu","Người mua làm xuất khẩu và nhập khẩu"],2],
+
+["Doanh nghiệp Việt Nam xuất khẩu nội thất gỗ theo DDP kho khách hàng tại Houston. Khi xe nâng của người mua đang dỡ hàng từ container xuống sàn kho thì làm rơi vỡ kiện hàng. Bên nào chịu rủi ro?",
+["Hai bên chia đôi","Đơn vị vận tải chặng cuối","Người mua hàng","Người bán hàng"],2]
+];
+
+const KEY = "incoterms-premium";
+const BGKEY = "incoterms-premium-bg";
+const LETTERS = ["A","B","C","D"];
+
+let questions = structuredClone(DEF);
+let total = questions.length;
+let index = 0;
+let answers = {};
+let score = 0;
+let app = document.getElementById("app");
+
+try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+
+    if(saved && Array.isArray(saved.questions) && saved.questions.length) {
+        questions = saved.questions;
+        total = Math.min(saved.total || questions.length, questions.length);
+    }
+} catch(e) {}
+
+function save() {
+    localStorage.setItem(KEY, JSON.stringify({
+        questions,
+        total
+    }));
+}
+
+function card(html) {
+    app.innerHTML = `
+        <section class="card">
+            <div class="truck">
+                <svg viewBox="0 0 150 65">
+                    <rect x="2" y="7" width="90" height="39" rx="3" fill="#f47729"/>
+                    <path d="M12 12v29 M25 12v29 M38 12v29 M51 12v29 M64 12v29 M77 12v29"
+                          stroke="#bd4c0d" stroke-width="3"/>
+                    <path d="M92 19h25l25 24v7H92z" fill="#17477d"/>
+                    <path d="M100 23h16l17 17h-33z" fill="#bde5ff"/>
+                    <circle cx="28" cy="51" r="10" fill="#172b43"/>
+                    <circle cx="110" cy="51" r="10" fill="#172b43"/>
+                    <circle cx="28" cy="51" r="4" fill="#dce5ef"/>
+                    <circle cx="110" cy="51" r="4" fill="#dce5ef"/>
+                </svg>
+            </div>
+            ${html}
+        </section>`;
+}
+
+/* =========================
+   TRANG CHỦ
+========================= */
+
+function home() {
+    card(`
+        <button class="btn secondary edit-btn" id="edit">⚙ Chỉnh sửa</button>
+
+        <div class="hero">
+
+            <h1>MINI GAME</h1>
+            <div class="hero-line"></div>
+
+
+            <button class="btn primary full" id="start">
+                THAM GIA NGAY →
+            </button>
+
+            <p class="small">Kiểm tra kiến thức · Ứng dụng thực tế</p>
+        </div>
+    `);
+
+    document.getElementById("start").onclick = () => {
+        index = 0;
+        score = 0;
+        answers = {};
+        show();
+    };
+
+    document.getElementById("edit").onclick = editor;
+}
+
+/* =========================
+   HIỂN THỊ CÂU HỎI
+========================= */
+
+function show() {
+    if(index >= total) {
+        end();
+        return;
+    }
+
+    const [question, choices, right] = questions[index];
+    const selected = answers[index];
+
+    card(`
+        <div class="top">
+            <span>QUESTION ${index+1}</span>
+            <span>${index+1}/${total}</span>
+        </div>
+
+        <progress max="${total}" value="${index+1}"></progress>
+
+        <div class="question">${question}</div>
+
+        <div id="opts"></div>
+        <div class="message" id="msg"></div>
+
+        <div class="nav">
+            <button class="btn secondary" id="back">← Quay lại</button>
+            <button class="btn primary" id="next">Tiếp theo →</button>
+        </div>
+    `);
+
+    const optionsEl = document.getElementById("opts");
+    const msg = document.getElementById("msg");
+
+    choices.forEach((choice,k) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+
+        b.innerHTML = `<b>${LETTERS[k]}</b><span></span>`;
+        b.querySelector("span").textContent = choice;
+
+        if(selected !== undefined) {
+            b.disabled = true;
+
+            if(k === right) b.classList.add("correct");
+            else if(k === selected) b.classList.add("wrong");
+        }
+
+        b.onclick = () => {
+            if(answers[index] !== undefined) return;
+
+            answers[index] = k;
+
+            if(k === right) {
+                score++;
+                msg.textContent = "✓ Chính xác! Bạn đã chọn đúng.";
+                msg.style.color = "var(--green)";
+            } else {
+                msg.textContent = "✕ Chưa chính xác. Đáp án đúng đã được đánh dấu.";
+                msg.style.color = "var(--red)";
+            }
+
+            show();
+        };
+
+        optionsEl.appendChild(b);
+    });
+
+    if(selected !== undefined) {
+        msg.textContent = selected === right
+            ? "✓ Chính xác!"
+            : "✕ Đáp án chưa chính xác.";
+
+        msg.style.color = selected === right
+            ? "var(--green)"
+            : "var(--red)";
+    }
+
+    document.getElementById("back").onclick = () => {
+        if(index > 0) index--;
+        else home();
+
+        if(index >= 0 && index < total) show();
+    };
+
+    document.getElementById("next").onclick = () => {
+        index++;
+        show();
+    };
+}
+
+/* =========================
+   KẾT QUẢ
+========================= */
+
+function end() {
+    card(`
+        <div class="result">
+            <div class="hero">
+                <div class="eyebrow">MISSION COMPLETED</div>
+                <h1>HOÀN THÀNH!</h1>
+            </div>
+
+            <div class="score">${score}/${total}</div>
+
+            <p>Bạn đã hoàn thành thử thách Incoterms 2020.</p>
+
+            <p><b>${Math.round(score/total*100)}% câu trả lời đúng</b></p>
+
+            <button class="btn primary full" id="again">Chơi lại</button>
+            <button class="btn secondary full" id="home">Trang chủ</button>
+        </div>
+    `);
+
+    document.getElementById("again").onclick = () => {
+        index = 0;
+        score = 0;
+        answers = {};
+        show();
+    };
+
+    document.getElementById("home").onclick = home;
+}
+
+/* =========================
+   EDITOR
+========================= */
+
+function editor(open = -1) {
+    card(`
+        <h2>⚙ CÀI ĐẶT TRÒ CHƠI</h2>
+
+        <label>Số câu sẽ chơi</label>
+        <input id="total" type="number" min="1"
+               max="${questions.length}" value="${total}">
+
+        <label>Thay ảnh nền</label>
+        <input id="bgfile" type="file" accept="image/*">
+
+        <p class="small">Ảnh được lưu trên trình duyệt hiện tại.</p>
+
+        <div id="questionList"></div>
+
+        <div class="row">
+            <button class="btn secondary" id="add">+ Thêm câu hỏi</button>
+            <button class="btn secondary" id="reset">Khôi phục</button>
+        </div>
+
+        <button class="btn primary full" id="done">Lưu và hoàn tất</button>
+        <button class="btn secondary full" id="cancel">Quay lại</button>
+    `);
+
+    const list = document.getElementById("questionList");
+
+    function renderList() {
+        list.innerHTML = "";
+
+        questions.forEach((q,k) => {
+            const d = document.createElement("details");
+            d.open = k === open;
+
+            const summary = document.createElement("summary");
+            summary.textContent = `Câu ${k+1}: ${q[0] || "Chưa nhập câu hỏi"}`;
+            d.appendChild(summary);
+
+            const title = document.createElement("label");
+            title.textContent = "Nội dung câu hỏi";
+
+            const textarea = document.createElement("textarea");
+            textarea.rows = 3;
+            textarea.value = q[0];
+
+            textarea.oninput = () => {
+                q[0] = textarea.value;
+                summary.textContent = `Câu ${k+1}: ${q[0] || "Chưa nhập câu hỏi"}`;
+                save();
+            };
+
+            d.append(title,textarea);
+
+            q[1].forEach((answer,j) => {
+                const label = document.createElement("label");
+                label.textContent = `Đáp án ${LETTERS[j]}`;
+
+                const input = document.createElement("input");
+                input.value = answer;
+
+                input.oninput = () => {
+                    q[1][j] = input.value;
+                    save();
+                };
+
+                d.append(label,input);
+            });
+
+            const correctLabel = document.createElement("label");
+            correctLabel.textContent = "Đáp án đúng";
+
+            const select = document.createElement("select");
+
+            LETTERS.forEach((letter,j) => {
+                const option = document.createElement("option");
+                option.value = j;
+                option.textContent = letter;
+                select.appendChild(option);
+            });
+
+            select.value = q[2];
+
+            select.onchange = () => {
+                q[2] = Number(select.value);
+                save();
+            };
+
+            d.append(correctLabel,select);
+
+            const del = document.createElement("button");
+            del.className = "btn secondary full";
+            del.textContent = "Xóa câu hỏi";
+
+            del.onclick = () => {
+                if(questions.length <= 1) {
+                    alert("Phải giữ lại ít nhất một câu hỏi.");
+                    return;
+                }
+
+                if(confirm("Bạn chắc chắn muốn xóa câu hỏi này?")) {
+                    questions.splice(k,1);
+                    total = Math.min(total,questions.length);
+                    save();
+                    editor();
+                }
+            };
+
+            d.appendChild(del);
+            list.appendChild(d);
+        });
+    }
+
+    renderList();
+
+    document.getElementById("total").onchange = e => {
+        total = Math.max(
+            1,
+            Math.min(questions.length,Number(e.target.value)||1)
+        );
+
+        e.target.value = total;
+        save();
+    };
+
+    document.getElementById("add").onclick = () => {
+        questions.push(["",["","","",""],0]);
+        total = questions.length;
+        save();
+        editor(questions.length-1);
+    };
+
+    document.getElementById("reset").onclick = () => {
+        if(confirm("Khôi phục toàn bộ câu hỏi gốc?")) {
+            questions = structuredClone(DEF);
+            total = questions.length;
+            save();
+            editor();
+        }
+    };
+
+    document.getElementById("done").onclick = () => {
+        save();
+        home();
+    };
+
+    document.getElementById("cancel").onclick = home;
+
+    document.getElementById("bgfile").onchange = async e => {
+        const file = e.target.files[0];
+        if(!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            try {
+                localStorage.setItem(BGKEY,reader.result);
+
+                document.getElementById("bg").style.backgroundImage =
+                    `linear-gradient(120deg,#04142888,#05254155),url("${reader.result}")`;
+
+                alert("Đã thay ảnh nền!");
+            } catch(err) {
+                alert("Ảnh quá lớn, vui lòng chọn ảnh nhỏ hơn.");
+            }
+        };
+
+        reader.readAsDataURL(file);
+    };
+}
+
+/* =========================
+   MUSIC - EDM GAME STYLE
+========================= */
+
+let audio = null;
+let musicOn = false;
+let timer = null;
+let musicStep = 0;
+
+// Nhịp nhạc nhanh, phong cách game điện tử
+const tempo = 125;
+const beat = 60 / tempo;
+
+// Giai điệu vui và dồn dập hơn
+const melody = [
+    72, 76, 79, 84,  81, 79, 76, 79,
+    72, 76, 81, 84,  86, 84, 81, 79,
+    76, 79, 84, 88,  86, 84, 81, 79,
+    76, 79, 84, 86,  84, 81, 79, 76
+];
+
+function initAudio() {
+    if (!audio) {
+        audio = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}
+
+// Âm thanh có đoạn tăng/giảm âm lượng để không bị cụt tiếng
+function playTone(freq, time, duration, type = "triangle", volume = 0.06) {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, time);
+
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.linearRampToValueAtTime(volume, time + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start(time);
+    osc.stop(time + duration + 0.02);
+}
+
+// Tiếng trống kick
+function playKick(time) {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(145, time);
+    osc.frequency.exponentialRampToValueAtTime(42, time + 0.16);
+
+    gain.gain.setValueAtTime(0.32, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.19);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start(time);
+    osc.stop(time + 0.2);
+}
+
+// Tiếng snare
+function playSnare(time) {
+    const length = Math.floor(audio.sampleRate * 0.13);
+    const buffer = audio.createBuffer(1, length, audio.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    const noise = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+
+    noise.buffer = buffer;
+    filter.type = "highpass";
+    filter.frequency.value = 1400;
+
+    gain.gain.setValueAtTime(0.16, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.13);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audio.destination);
+
+    noise.start(time);
+    noise.stop(time + 0.14);
+}
+
+// Tiếng hi-hat tạo nhịp sôi động
+function playHiHat(time) {
+    const length = Math.floor(audio.sampleRate * 0.045);
+    const buffer = audio.createBuffer(1, length, audio.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    const noise = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+
+    noise.buffer = buffer;
+    filter.type = "highpass";
+    filter.frequency.value = 7500;
+
+    gain.gain.setValueAtTime(0.055, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audio.destination);
+
+    noise.start(time);
+    noise.stop(time + 0.05);
+}
+
+function musicTick() {
+    if (!audio || audio.state !== "running") return;
+
+    const step = musicStep % 32;
+    const now = audio.currentTime;
+
+    // Một nhịp kick ở mỗi phách
+    if (step % 4 === 0) {
+        playKick(now);
+    }
+
+    // Snare ở phách 2 và 4
+    if (step % 16 === 4 || step % 16 === 12) {
+        playSnare(now);
+    }
+
+    // Hi-hat ở các nhịp nhỏ
+    if (step % 2 === 0) {
+        playHiHat(now);
+    }
+
+    // Bass điện tử
+    if (step % 4 === 0) {
+        const bassNotes = [36, 36, 41, 43];
+        const bassNote = bassNotes[Math.floor(step / 8) % bassNotes.length];
+        const bassFreq = 440 * Math.pow(2, (bassNote - 69) / 12);
+        playTone(bassFreq, now, 0.22, "sawtooth", 0.075);
+    }
+
+    // Giai điệu chính
+    const noteNumber = melody[step];
+    if (noteNumber) {
+        const freq = 440 * Math.pow(2, (noteNumber - 69) / 12);
+        playTone(freq, now, 0.15, "square", 0.035);
+    }
+
+    // Âm nhấn tạo cảm giác chuyển đoạn
+    if (step % 16 === 0) {
+        playTone(880, now, 0.11, "triangle", 0.04);
+    }
+
+    musicStep++;
+}
+
+async function toggleMusic() {
+    initAudio();
+
+    if (!musicOn) {
+        await audio.resume();
+
+        musicOn = true;
+        musicStep = 0;
+
+        if (timer) clearInterval(timer);
+
+        // Mỗi bước là một nốt móc kép (16th note)
+        timer = setInterval(musicTick, beat * 250);
+
+        document.getElementById("music").textContent = "🔊 Tắt nhạc";
+    } else {
+        musicOn = false;
+
+        if (timer) clearInterval(timer);
+        timer = null;
+
+        await audio.suspend();
+
+        document.getElementById("music").textContent = "🔈 Bật nhạc";
+    }
+}
+
+/* =========================
+   TỰ BẬT NHẠC
+========================= */
+
+const musicButton = document.getElementById("music");
+musicButton.onclick = toggleMusic;
+
+// Trình duyệt thường chặn tự phát âm thanh khi vừa mở trang.
+// Nhạc sẽ tự bắt đầu ngay sau lần click/phím bấm đầu tiên.
+async function autoStartMusic() {
+    if (musicOn) return;
+
+    try {
+        await toggleMusic();
+    } catch (error) {
+        console.log("Trình duyệt chưa cho phép phát nhạc.");
+    }
+}
+
+document.addEventListener("click", e => {
+    if (e.target.closest("#music")) return;
+    autoStartMusic();
+}, { once: true });
+
+document.addEventListener("keydown", autoStartMusic, { once: true });
+
+/* =========================
+   RESTORE BACKGROUND
+========================= */
+
+try {
+    const savedBG = localStorage.getItem(BGKEY);
+
+    if(savedBG) {
+        document.getElementById("bg").style.backgroundImage =
+            `linear-gradient(120deg,#04142888,#05254155),url("${savedBG}")`;
+    }
+} catch(e) {}
+
+/* =========================
+   START
+========================= */
+
+home();
+
+</script>
+
+</body>
+</html>
