@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -37,8 +38,6 @@ button, input, textarea, select {
 
 button { cursor: pointer; }
 
-/* BACKGROUND */
-
 #bg {
     position: fixed;
     inset: 0;
@@ -47,7 +46,6 @@ button { cursor: pointer; }
         linear-gradient(120deg,rgba(4,20,42,.72),rgba(5,37,65,.38)),
         url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=2000")
         center/cover no-repeat;
-    transition: background-image .5s;
 }
 
 .overlay {
@@ -58,8 +56,6 @@ button { cursor: pointer; }
         linear-gradient(90deg,rgba(4,20,42,.3),transparent 50%,rgba(4,20,42,.3)),
         linear-gradient(0deg,rgba(4,20,42,.55),transparent 60%);
 }
-
-/* HEADER */
 
 header {
     width: 100%;
@@ -85,8 +81,6 @@ header {
     font-size: 12px;
 }
 
-/* MAIN */
-
 main {
     width: min(650px, 92%);
     margin: 55px auto 100px;
@@ -103,7 +97,7 @@ main {
     border-top: 6px solid var(--orange);
     box-shadow: 0 25px 80px #0006;
     backdrop-filter: blur(15px);
-    top: 70px;
+    top: 60px;
 }
 
 .hero {
@@ -156,24 +150,13 @@ h1 {
 }
 
 @keyframes drive {
-    from {
-        left: 0;
-    }
-    to {
-        left: calc(100% - 125px);
-    }
+    from { left: 0; }
+    to { left: calc(100% - 125px); }
 }
 
-/* QUAY ĐẦU XE */
-
 @keyframes turnTruck {
-    0%, 49.99% {
-        transform: scaleX(1);
-    }
-
-    50%, 100% {
-        transform: scaleX(-1);
-    }
+    0%, 49.99% { transform: scaleX(1); }
+    50%, 100% { transform: scaleX(-1); }
 }
 
 /* BUTTONS */
@@ -186,8 +169,14 @@ h1 {
     transition: .2s;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
     transform: translateY(-3px);
+}
+
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .primary {
@@ -326,9 +315,7 @@ input, textarea, select {
     color: var(--text);
 }
 
-textarea {
-    resize: vertical;
-}
+textarea { resize: vertical; }
 
 details {
     border: 1px solid var(--line);
@@ -350,18 +337,14 @@ summary {
     margin-top: 15px;
 }
 
-.row button {
-    flex: 1;
-}
+.row button { flex: 1; }
 
 .small {
     color: var(--muted);
     font-size: 12px;
 }
 
-.result {
-    text-align: center;
-}
+.result { text-align: center; }
 
 .score {
     font-size: 65px;
@@ -414,11 +397,11 @@ footer {
 <div class="overlay"></div>
 
 <header>
+    <div class="brand">LOGISTICS <span>CHALLENGE</span></div>
+
 </header>
 
 <main id="app"></main>
-
-
 
 <button id="music">🔊 Bật nhạc</button>
 
@@ -522,10 +505,8 @@ function home() {
         <button class="btn secondary edit-btn" id="edit">⚙ Chỉnh sửa</button>
 
         <div class="hero">
-
             <h1>MINI GAME</h1>
             <div class="hero-line"></div>
-
 
             <button class="btn primary full" id="start">
                 THAM GIA NGAY →
@@ -547,6 +528,7 @@ function home() {
 
 /* =========================
    HIỂN THỊ CÂU HỎI
+   ĐÃ SỬA LỖI CHỌN SAI
 ========================= */
 
 function show() {
@@ -573,12 +555,16 @@ function show() {
 
         <div class="nav">
             <button class="btn secondary" id="back">← Quay lại</button>
-            <button class="btn primary" id="next">Tiếp theo →</button>
+            <button class="btn primary" id="next"
+                ${selected !== right ? "disabled" : ""}>
+                Tiếp theo →
+            </button>
         </div>
     `);
 
     const optionsEl = document.getElementById("opts");
     const msg = document.getElementById("msg");
+    const nextBtn = document.getElementById("next");
 
     choices.forEach((choice,k) => {
         const b = document.createElement("button");
@@ -587,51 +573,70 @@ function show() {
         b.innerHTML = `<b>${LETTERS[k]}</b><span></span>`;
         b.querySelector("span").textContent = choice;
 
-        if(selected !== undefined) {
+        // Chỉ khóa đáp án sau khi trả lời đúng
+        if(selected === right) {
             b.disabled = true;
 
-            if(k === right) b.classList.add("correct");
-            else if(k === selected) b.classList.add("wrong");
+            if(k === right) {
+                b.classList.add("correct");
+            }
+        }
+
+        // Đánh dấu đáp án sai nhưng không tiết lộ đáp án đúng
+        if(selected !== undefined && selected !== right && k === selected) {
+            b.classList.add("wrong");
         }
 
         b.onclick = () => {
-            if(answers[index] !== undefined) return;
 
-            answers[index] = k;
+            // Đã trả lời đúng thì không được chọn lại
+            if(answers[index] === right) return;
 
             if(k === right) {
-                score++;
-                msg.textContent = "✓ Chính xác! Bạn đã chọn đúng.";
-                msg.style.color = "var(--green)";
-            } else {
-                msg.textContent = "✕ Chưa chính xác. Đáp án đúng đã được đánh dấu.";
-                msg.style.color = "var(--red)";
-            }
 
-            show();
+                // TRẢ LỜI ĐÚNG
+                answers[index] = right;
+                score++;
+
+                show();
+
+            } else {
+
+                // TRẢ LỜI SAI: CHO PHÉP CHỌN LẠI
+                answers[index] = k;
+
+                msg.textContent = "✕ Chưa chính xác! Hãy thử lại nhé.";
+                msg.style.color = "var(--red)";
+
+                b.classList.add("wrong");
+            }
         };
 
         optionsEl.appendChild(b);
     });
 
-    if(selected !== undefined) {
-        msg.textContent = selected === right
-            ? "✓ Chính xác!"
-            : "✕ Đáp án chưa chính xác.";
-
-        msg.style.color = selected === right
-            ? "var(--green)"
-            : "var(--red)";
+    if(selected === right) {
+        msg.textContent = "✓ Chính xác! Bạn đã trả lời đúng.";
+        msg.style.color = "var(--green)";
+    } else if(selected !== undefined) {
+        msg.textContent = "✕ Chưa chính xác! Hãy thử lại nhé.";
+        msg.style.color = "var(--red)";
     }
 
+    // QUAY LẠI
     document.getElementById("back").onclick = () => {
-        if(index > 0) index--;
-        else home();
-
-        if(index >= 0 && index < total) show();
+        if(index > 0) {
+            index--;
+            show();
+        } else {
+            home();
+        }
     };
 
-    document.getElementById("next").onclick = () => {
+    // TIẾP THEO: CHỈ CHO PHÉP KHI ĐÃ ĐÚNG
+    nextBtn.onclick = () => {
+        if(answers[index] !== right) return;
+
         index++;
         show();
     };
@@ -852,70 +857,65 @@ let musicOn = false;
 let timer = null;
 let musicStep = 0;
 
-// Nhịp nhạc nhanh, phong cách game điện tử
 const tempo = 125;
 const beat = 60 / tempo;
 
-// Giai điệu vui và dồn dập hơn
 const melody = [
-    72, 76, 79, 84,  81, 79, 76, 79,
-    72, 76, 81, 84,  86, 84, 81, 79,
-    76, 79, 84, 88,  86, 84, 81, 79,
-    76, 79, 84, 86,  84, 81, 79, 76
+    72,76,79,84,81,79,76,79,
+    72,76,81,84,86,84,81,79,
+    76,79,84,88,86,84,81,79,
+    76,79,84,86,84,81,79,76
 ];
 
 function initAudio() {
-    if (!audio) {
+    if(!audio) {
         audio = new (window.AudioContext || window.webkitAudioContext)();
     }
 }
 
-// Âm thanh có đoạn tăng/giảm âm lượng để không bị cụt tiếng
-function playTone(freq, time, duration, type = "triangle", volume = 0.06) {
+function playTone(freq,time,duration,type="triangle",volume=0.06) {
     const osc = audio.createOscillator();
     const gain = audio.createGain();
 
     osc.type = type;
-    osc.frequency.setValueAtTime(freq, time);
+    osc.frequency.setValueAtTime(freq,time);
 
-    gain.gain.setValueAtTime(0.001, time);
-    gain.gain.linearRampToValueAtTime(volume, time + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+    gain.gain.setValueAtTime(0.001,time);
+    gain.gain.linearRampToValueAtTime(volume,time+0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001,time+duration);
 
     osc.connect(gain);
     gain.connect(audio.destination);
 
     osc.start(time);
-    osc.stop(time + duration + 0.02);
+    osc.stop(time+duration+0.02);
 }
 
-// Tiếng trống kick
 function playKick(time) {
     const osc = audio.createOscillator();
     const gain = audio.createGain();
 
     osc.type = "sine";
-    osc.frequency.setValueAtTime(145, time);
-    osc.frequency.exponentialRampToValueAtTime(42, time + 0.16);
+    osc.frequency.setValueAtTime(145,time);
+    osc.frequency.exponentialRampToValueAtTime(42,time+0.16);
 
-    gain.gain.setValueAtTime(0.32, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.19);
+    gain.gain.setValueAtTime(0.32,time);
+    gain.gain.exponentialRampToValueAtTime(0.001,time+0.19);
 
     osc.connect(gain);
     gain.connect(audio.destination);
 
     osc.start(time);
-    osc.stop(time + 0.2);
+    osc.stop(time+0.2);
 }
 
-// Tiếng snare
 function playSnare(time) {
-    const length = Math.floor(audio.sampleRate * 0.13);
-    const buffer = audio.createBuffer(1, length, audio.sampleRate);
+    const length = Math.floor(audio.sampleRate*0.13);
+    const buffer = audio.createBuffer(1,length,audio.sampleRate);
     const data = buffer.getChannelData(0);
 
-    for (let i = 0; i < length; i++) {
-        data[i] = Math.random() * 2 - 1;
+    for(let i=0;i<length;i++) {
+        data[i] = Math.random()*2-1;
     }
 
     const noise = audio.createBufferSource();
@@ -926,25 +926,24 @@ function playSnare(time) {
     filter.type = "highpass";
     filter.frequency.value = 1400;
 
-    gain.gain.setValueAtTime(0.16, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.13);
+    gain.gain.setValueAtTime(0.16,time);
+    gain.gain.exponentialRampToValueAtTime(0.001,time+0.13);
 
     noise.connect(filter);
     filter.connect(gain);
     gain.connect(audio.destination);
 
     noise.start(time);
-    noise.stop(time + 0.14);
+    noise.stop(time+0.14);
 }
 
-// Tiếng hi-hat tạo nhịp sôi động
 function playHiHat(time) {
-    const length = Math.floor(audio.sampleRate * 0.045);
-    const buffer = audio.createBuffer(1, length, audio.sampleRate);
+    const length = Math.floor(audio.sampleRate*0.045);
+    const buffer = audio.createBuffer(1,length,audio.sampleRate);
     const data = buffer.getChannelData(0);
 
-    for (let i = 0; i < length; i++) {
-        data[i] = Math.random() * 2 - 1;
+    for(let i=0;i<length;i++) {
+        data[i] = Math.random()*2-1;
     }
 
     const noise = audio.createBufferSource();
@@ -955,56 +954,48 @@ function playHiHat(time) {
     filter.type = "highpass";
     filter.frequency.value = 7500;
 
-    gain.gain.setValueAtTime(0.055, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+    gain.gain.setValueAtTime(0.055,time);
+    gain.gain.exponentialRampToValueAtTime(0.001,time+0.045);
 
     noise.connect(filter);
     filter.connect(gain);
     gain.connect(audio.destination);
 
     noise.start(time);
-    noise.stop(time + 0.05);
+    noise.stop(time+0.05);
 }
 
 function musicTick() {
-    if (!audio || audio.state !== "running") return;
+    if(!audio || audio.state !== "running") return;
 
-    const step = musicStep % 32;
+    const step = musicStep%32;
     const now = audio.currentTime;
 
-    // Một nhịp kick ở mỗi phách
-    if (step % 4 === 0) {
-        playKick(now);
-    }
+    if(step%4===0) playKick(now);
 
-    // Snare ở phách 2 và 4
-    if (step % 16 === 4 || step % 16 === 12) {
+    if(step%16===4 || step%16===12) {
         playSnare(now);
     }
 
-    // Hi-hat ở các nhịp nhỏ
-    if (step % 2 === 0) {
-        playHiHat(now);
+    if(step%2===0) playHiHat(now);
+
+    if(step%4===0) {
+        const bassNotes = [36,36,41,43];
+        const bassNote = bassNotes[Math.floor(step/8)%bassNotes.length];
+        const bassFreq = 440*Math.pow(2,(bassNote-69)/12);
+
+        playTone(bassFreq,now,0.22,"sawtooth",0.075);
     }
 
-    // Bass điện tử
-    if (step % 4 === 0) {
-        const bassNotes = [36, 36, 41, 43];
-        const bassNote = bassNotes[Math.floor(step / 8) % bassNotes.length];
-        const bassFreq = 440 * Math.pow(2, (bassNote - 69) / 12);
-        playTone(bassFreq, now, 0.22, "sawtooth", 0.075);
-    }
-
-    // Giai điệu chính
     const noteNumber = melody[step];
-    if (noteNumber) {
-        const freq = 440 * Math.pow(2, (noteNumber - 69) / 12);
-        playTone(freq, now, 0.15, "square", 0.035);
+
+    if(noteNumber) {
+        const freq = 440*Math.pow(2,(noteNumber-69)/12);
+        playTone(freq,now,0.15,"square",0.035);
     }
 
-    // Âm nhấn tạo cảm giác chuyển đoạn
-    if (step % 16 === 0) {
-        playTone(880, now, 0.11, "triangle", 0.04);
+    if(step%16===0) {
+        playTone(880,now,0.11,"triangle",0.04);
     }
 
     musicStep++;
@@ -1013,22 +1004,22 @@ function musicTick() {
 async function toggleMusic() {
     initAudio();
 
-    if (!musicOn) {
+    if(!musicOn) {
         await audio.resume();
 
         musicOn = true;
         musicStep = 0;
 
-        if (timer) clearInterval(timer);
+        if(timer) clearInterval(timer);
 
-        // Mỗi bước là một nốt móc kép (16th note)
-        timer = setInterval(musicTick, beat * 250);
+        timer = setInterval(musicTick,beat*250);
 
         document.getElementById("music").textContent = "🔊 Tắt nhạc";
+
     } else {
         musicOn = false;
 
-        if (timer) clearInterval(timer);
+        if(timer) clearInterval(timer);
         timer = null;
 
         await audio.suspend();
@@ -1042,26 +1033,25 @@ async function toggleMusic() {
 ========================= */
 
 const musicButton = document.getElementById("music");
+
 musicButton.onclick = toggleMusic;
 
-// Trình duyệt thường chặn tự phát âm thanh khi vừa mở trang.
-// Nhạc sẽ tự bắt đầu ngay sau lần click/phím bấm đầu tiên.
 async function autoStartMusic() {
-    if (musicOn) return;
+    if(musicOn) return;
 
     try {
         await toggleMusic();
-    } catch (error) {
+    } catch(error) {
         console.log("Trình duyệt chưa cho phép phát nhạc.");
     }
 }
 
 document.addEventListener("click", e => {
-    if (e.target.closest("#music")) return;
+    if(e.target.closest("#music")) return;
     autoStartMusic();
-}, { once: true });
+}, {once:true});
 
-document.addEventListener("keydown", autoStartMusic, { once: true });
+document.addEventListener("keydown",autoStartMusic,{once:true});
 
 /* =========================
    RESTORE BACKGROUND
